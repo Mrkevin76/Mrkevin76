@@ -1,0 +1,1242 @@
+<title>UMD · TAM Analytics — FAC 47B100 Operational Contracting</title>
+<style>
+/* ===== TOKEN SYSTEM ===== */
+:root {
+  --bg:        #0b1017;
+  --surf:      #131c27;
+  --surf-hi:   #192437;
+  --border:    #1f3049;
+  --border-hi: #2d4364;
+  --accent:    #c98500;
+  --text-1:    #ccd8e5;
+  --text-2:    #6e8aa0;
+  --text-3:    #2e4258;
+  /* Reference palette dark steps */
+  --c1: #3987e5;
+  --c4: #c98500;
+  --c5: #199e70;
+  --c6: #d95926;
+  /* Chart chrome — reference palette */
+  --ch-surf:  #1a1a19;
+  --ch-grid:  #2c2c2a;
+  --ch-axis:  #383835;
+  --ch-ink:   #c3c2b7;
+  --ch-ink2:  #898781;
+  /* Status — reference palette fixed */
+  --sg: #0ca30c;
+  --sw: #fab219;
+  --sc: #d03b3b;
+  --font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Consolas, monospace;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #eceff4; --surf: #ffffff; --surf-hi: #e4eaf2;
+    --border: #c2cedb; --border-hi: #a8bace;
+    --accent: #a07800; --text-1: #0e1a25; --text-2: #4a6479; --text-3: #96afc0;
+    --c1:#2a78d6; --c4:#eda100; --c5:#1baf7a; --c6:#eb6834;
+    --ch-surf:#fcfcfb; --ch-grid:#e1e0d9; --ch-axis:#c3c2b7; --ch-ink:#52514e; --ch-ink2:#898781;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0b1017; --surf:#131c27; --surf-hi:#192437; --border:#1f3049; --border-hi:#2d4364;
+  --accent:#c98500; --text-1:#ccd8e5; --text-2:#6e8aa0; --text-3:#2e4258;
+  --c1:#3987e5; --c4:#c98500; --c5:#199e70; --c6:#d95926;
+  --ch-surf:#1a1a19; --ch-grid:#2c2c2a; --ch-axis:#383835; --ch-ink:#c3c2b7; --ch-ink2:#898781;
+}
+:root[data-theme="light"] {
+  --bg:#eceff4; --surf:#ffffff; --surf-hi:#e4eaf2; --border:#c2cedb; --border-hi:#a8bace;
+  --accent:#a07800; --text-1:#0e1a25; --text-2:#4a6479; --text-3:#96afc0;
+  --c1:#2a78d6; --c4:#eda100; --c5:#1baf7a; --c6:#eb6834;
+  --ch-surf:#fcfcfb; --ch-grid:#e1e0d9; --ch-axis:#c3c2b7; --ch-ink:#52514e; --ch-ink2:#898781;
+}
+
+/* ===== BASE ===== */
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { font-size:14px; }
+body { background:var(--bg); color:var(--text-1); font-family:var(--font); line-height:1.5; min-height:100vh; }
+
+/* ===== LAYOUT ===== */
+.page { max-width:1320px; margin:0 auto; padding:0 20px 60px; }
+
+/* ===== HEADER ===== */
+.hdr {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:20px;
+  padding:24px 0 16px; border-bottom:1px solid var(--border); flex-wrap:wrap;
+}
+.hdr-title {
+  font-family: Georgia,'Times New Roman',serif;
+  font-size:19px; font-weight:700; color:var(--accent); letter-spacing:.03em; line-height:1.2;
+}
+.hdr-sub { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-2); margin-top:3px; }
+.hdr-right { display:flex; align-items:center; gap:12px; }
+.badge {
+  font-family:var(--mono); font-size:10px; color:var(--text-2);
+  background:var(--surf); border:1px solid var(--border); padding:3px 10px; letter-spacing:.08em; white-space:nowrap;
+}
+.btn {
+  background:var(--surf); border:1px solid var(--border); color:var(--text-2);
+  cursor:pointer; padding:4px 12px; font:11px var(--font); transition:border-color .15s, color .15s;
+}
+.btn:hover { border-color:var(--accent); color:var(--text-1); }
+
+/* ===== TABS ===== */
+.tab-nav {
+  display:flex; border-bottom:1px solid var(--border); margin:14px 0 20px;
+}
+.tab-btn {
+  background:none; border:none; border-bottom:2px solid transparent; color:var(--text-2);
+  cursor:pointer; font:11px var(--font); letter-spacing:.1em; padding:10px 18px 8px;
+  text-transform:uppercase; transition:color .15s, border-color .15s;
+}
+.tab-btn:hover { color:var(--text-1); }
+.tab-btn.active { border-bottom-color:var(--accent); color:var(--accent); font-weight:600; }
+.tab-pane { display:none; }
+.tab-pane.active { display:block; }
+
+/* ===== KPI STRIP ===== */
+.kpi-row {
+  display:grid; grid-template-columns:repeat(6,1fr);
+  gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:16px;
+}
+.kpi { background:var(--surf); padding:14px 16px; border-top:2px solid transparent; }
+.kpi.ka { border-top-color:var(--accent); }
+.kpi.k1 { border-top-color:var(--c1); }
+.kpi.k5 { border-top-color:var(--c5); }
+.kpi.k6 { border-top-color:var(--c6); }
+.kpi.kg { border-top-color:var(--sg); }
+.kpi.kw { border-top-color:var(--sw); }
+.kpi.kc { border-top-color:var(--sc); }
+.kpi-lbl { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-2); margin-bottom:5px; }
+.kpi-val { font-family:var(--mono); font-size:26px; font-weight:700; color:var(--text-1); font-variant-numeric:tabular-nums; line-height:1; }
+.kpi-note { font-size:11px; color:var(--text-2); margin-top:3px; font-variant-numeric:tabular-nums; }
+
+/* ===== CARD ===== */
+.card { background:var(--surf); border:1px solid var(--border); padding:18px 20px; margin-bottom:16px; }
+.card-hdr { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; gap:12px; flex-wrap:wrap; }
+.card-title { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-2); }
+
+/* ===== GRID LAYOUTS ===== */
+.g2   { display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-bottom:16px; }
+.g22  { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+.g2 .card, .g22 .card { margin-bottom:0; }
+
+/* ===== TOGGLE ===== */
+.tog-row { display:flex; gap:1px; background:var(--border); border:1px solid var(--border); width:fit-content; }
+.tog {
+  background:var(--surf-hi); border:none; color:var(--text-2); cursor:pointer;
+  font:10px var(--font); letter-spacing:.08em; padding:4px 11px; text-transform:uppercase;
+}
+.tog:hover { color:var(--text-1); background:var(--surf); }
+.tog.on { background:var(--accent); color:#000; font-weight:600; }
+
+/* ===== CANVAS ===== */
+canvas { display:block; }
+
+/* ===== DIV BARS ===== */
+.bars { display:flex; flex-direction:column; gap:7px; }
+.brow { display:grid; grid-template-columns:124px 1fr 44px; gap:8px; align-items:center; }
+.brow.w3 { grid-template-columns:100px 1fr 44px; }
+.blbl { font:12px var(--mono); color:var(--text-1); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.btrack { background:var(--surf-hi); height:16px; overflow:hidden; border:1px solid var(--border); }
+.bfill { height:100%; transition:width .7s cubic-bezier(.22,.68,0,1.2); }
+.bcnt { font:11px var(--mono); color:var(--text-2); text-align:right; font-variant-numeric:tabular-nums; }
+
+/* ===== LEGEND ===== */
+.leg { display:flex; flex-direction:column; gap:7px; margin-top:12px; }
+.leg-i { display:flex; align-items:center; gap:8px; }
+.leg-sw { width:14px; height:3px; flex-shrink:0; }
+.leg-nm { font:12px var(--font); color:var(--text-1); flex:1; }
+.leg-v  { font:11px var(--mono); color:var(--text-2); font-variant-numeric:tabular-nums; }
+
+/* ===== TABLE ===== */
+.tbl-ctrl { display:flex; gap:10px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+.srch {
+  background:var(--surf-hi); border:1px solid var(--border); color:var(--text-1);
+  font:12px var(--font); padding:6px 12px; width:240px;
+}
+.srch::placeholder { color:var(--text-3); }
+.srch:focus { outline:none; border-color:var(--accent); }
+.tbl-info { font:11px var(--font); color:var(--text-2); }
+.tbl-wrap { overflow-x:auto; }
+.dtbl { width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; }
+.dtbl th {
+  background:var(--surf-hi); border-bottom:2px solid var(--border); color:var(--text-2);
+  cursor:pointer; font-size:10px; letter-spacing:.1em; padding:7px 10px;
+  text-align:left; text-transform:uppercase; user-select:none; white-space:nowrap;
+}
+.dtbl th:hover { color:var(--text-1); }
+.dtbl th.sa::after { content:' ↑'; color:var(--accent); }
+.dtbl th.sd::after { content:' ↓'; color:var(--accent); }
+.dtbl td { border-bottom:1px solid var(--border); padding:6px 10px; font-family:var(--mono); white-space:nowrap; }
+.dtbl tr:hover td { background:var(--surf-hi); }
+.td-wg { color:var(--accent); font-weight:600; }
+.td-st { color:var(--text-2); font:11px var(--font); }
+.gp { font-weight:600; }
+.gp-p { color:var(--sw); }
+.gp-0 { color:var(--sg); }
+.gp-n { color:var(--sc); }
+.pbar { display:inline-flex; align-items:center; gap:5px; }
+.ptrack { background:var(--surf-hi); width:42px; height:4px; flex-shrink:0; }
+.pfill  { height:100%; }
+.ph { background:var(--sg); }
+.pm { background:var(--sw); }
+.pl { background:var(--sc); }
+
+/* ===== TAM CELLS ===== */
+.tam-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-top:12px; }
+.tam-cell { background:var(--surf-hi); border:1px solid var(--border); padding:12px 8px; text-align:center; }
+.tam-y   { font:10px var(--mono); color:var(--text-2); margin-bottom:4px; letter-spacing:.05em; }
+.tam-n   { font:bold 24px var(--mono); font-variant-numeric:tabular-nums; color:var(--text-1); line-height:1; }
+.tam-n.hi { color:var(--accent); }
+.tam-p   { font:10px var(--font); color:var(--text-3); margin-top:3px; }
+
+/* ===== TOOLTIP ===== */
+.tip {
+  position:fixed; background:var(--surf-hi); border:1px solid var(--border-hi);
+  color:var(--text-1); font:11px var(--mono); padding:8px 12px; pointer-events:none;
+  opacity:0; transition:opacity .1s; z-index:200; line-height:1.8; max-width:240px;
+}
+.tip.on { opacity:1; }
+.tip-hd { font-size:10px; color:var(--accent); letter-spacing:.08em; margin-bottom:4px; text-transform:uppercase; }
+.tip-row { display:flex; gap:6px; align-items:center; }
+.tip-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:960px) {
+  .kpi-row { grid-template-columns:repeat(3,1fr); }
+  .g2, .g22 { grid-template-columns:1fr; }
+}
+@media (max-width:640px) {
+  .kpi-row { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+
+<div class="page">
+
+  <!-- ===== HEADER ===== -->
+  <header class="hdr">
+    <div>
+      <div class="hdr-title">MASTER UMD — OPERATIONAL CONTRACTING</div>
+      <div class="hdr-sub">FAC 47B100 · Air National Guard · FYDP Analytics &amp; TAM Application Comparison</div>
+    </div>
+    <div class="hdr-right">
+      <span class="badge">SNAPSHOT 6 JUL 2026</span>
+      <span class="badge">APPLICATION v2</span>
+      <button class="btn" id="themeBtn">☽ Dark</button>
+    </div>
+  </header>
+
+  <!-- ===== TAB NAV ===== -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="overview">Overview</button>
+    <button class="tab-btn" data-tab="tam">TAM Comparison</button>
+    <button class="tab-btn" data-tab="wings">Wing Detail</button>
+  </nav>
+
+  <!-- ========== TAB 1: OVERVIEW ========== -->
+  <div id="tab-overview" class="tab-pane active">
+
+    <div class="kpi-row">
+      <div class="kpi ka">
+        <div class="kpi-lbl">Total Positions</div>
+        <div class="kpi-val">490</div>
+        <div class="kpi-note">Authorized in UMD</div>
+      </div>
+      <div class="kpi k1">
+        <div class="kpi-lbl">Funded Perm</div>
+        <div class="kpi-val">410</div>
+        <div class="kpi-note">83.7% of total</div>
+      </div>
+      <div class="kpi kc">
+        <div class="kpi-lbl">Unfunded Perm</div>
+        <div class="kpi-val">77</div>
+        <div class="kpi-note">15.7% of total</div>
+      </div>
+      <div class="kpi k1">
+        <div class="kpi-lbl">Enlisted (ENL)</div>
+        <div class="kpi-val">244</div>
+        <div class="kpi-note">49.8% · 6C0XX</div>
+      </div>
+      <div class="kpi ka">
+        <div class="kpi-lbl">Officers (OFF)</div>
+        <div class="kpi-val">89</div>
+        <div class="kpi-note">18.2% · 064P3</div>
+      </div>
+      <div class="kpi k5">
+        <div class="kpi-lbl">Civilians (CIV)</div>
+        <div class="kpi-val">157</div>
+        <div class="kpi-note">32.0% · 91 Wings</div>
+      </div>
+    </div>
+
+    <!-- FY Trend + Donut -->
+    <div class="g2">
+      <div class="card">
+        <div class="card-hdr">
+          <span class="card-title">FYDP Authorized Positions — FY24–FY31</span>
+          <div class="tog-row" id="trendTog">
+            <button class="tog on" data-v="total">Total</button>
+            <button class="tog" data-v="cat">By Category</button>
+            <button class="tog" data-v="fund">By Funding</button>
+          </div>
+        </div>
+        <canvas id="trendChart"></canvas>
+        <div id="trendLeg" class="leg" style="margin-top:10px;flex-direction:row;flex-wrap:wrap;gap:14px;"></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;">
+        <div class="card-title">Category Mix</div>
+        <div style="display:flex;justify-content:center;margin-top:10px;">
+          <canvas id="donutChart"></canvas>
+        </div>
+        <div id="donutLeg" class="leg"></div>
+      </div>
+    </div>
+
+    <!-- Grade + AFSC -->
+    <div class="g22">
+      <div class="card">
+        <div class="card-title">Authorized Grade Distribution</div>
+        <div id="gradeChart" class="bars" style="margin-top:12px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">AFSC Breakdown</div>
+        <div id="afscChart" class="bars" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+    <!-- State Distribution -->
+    <div class="card">
+      <div class="card-title">Positions by State / Territory — Top 20</div>
+      <div id="stateChart" style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:0 36px;"></div>
+    </div>
+
+  </div><!-- /tab-overview -->
+
+  <!-- ========== TAB 2: TAM COMPARISON ========== -->
+  <div id="tab-tam" class="tab-pane">
+
+    <div class="kpi-row">
+      <div class="kpi ka">
+        <div class="kpi-lbl">UMD Authorized</div>
+        <div class="kpi-val">490</div>
+        <div class="kpi-note">Current snapshot</div>
+      </div>
+      <div class="kpi k1">
+        <div class="kpi-lbl">TAM Required</div>
+        <div class="kpi-val">462</div>
+        <div class="kpi-note">Per Application v2</div>
+      </div>
+      <div class="kpi kw">
+        <div class="kpi-lbl">Net Variance</div>
+        <div class="kpi-val">+28</div>
+        <div class="kpi-note">+6.1% above TAM</div>
+      </div>
+      <div class="kpi kw">
+        <div class="kpi-lbl">Over TAM</div>
+        <div class="kpi-val">27</div>
+        <div class="kpi-note">Wings above requirement</div>
+      </div>
+      <div class="kpi kg">
+        <div class="kpi-lbl">At TAM</div>
+        <div class="kpi-val">33</div>
+        <div class="kpi-note">Wings at requirement</div>
+      </div>
+      <div class="kpi kc">
+        <div class="kpi-lbl">Under TAM</div>
+        <div class="kpi-val">31</div>
+        <div class="kpi-note">Wings below requirement</div>
+      </div>
+    </div>
+
+    <!-- Gap histogram + TAM equation -->
+    <div class="g22">
+      <div class="card">
+        <div class="card-title">UMD vs TAM Gap Distribution — All 91 Wings</div>
+        <canvas id="gapChart" style="margin-top:12px;"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-title">TAM Standard Equation (FAC 47B100)</div>
+        <p style="font-size:12px;color:var(--text-2);margin:10px 0 4px;line-height:1.6;">
+          Positions authorized = <strong style="color:var(--text-1);font-family:var(--mono);">Y + 1</strong>, where Y (0–4) is the unit's workload tier. 90 wings receive Y=4 (standard). 064P3 officer substitution authorized, max one per location.
+        </p>
+        <div class="tam-grid">
+          <div class="tam-cell">
+            <div class="tam-y">Y=0</div>
+            <div class="tam-n">1</div>
+            <div class="tam-p">Savannah CRTC</div>
+          </div>
+          <div class="tam-cell">
+            <div class="tam-y">Y=1</div>
+            <div class="tam-n">2</div>
+            <div class="tam-p">254 ABG</div>
+          </div>
+          <div class="tam-cell">
+            <div class="tam-y">Y=2</div>
+            <div class="tam-n">3</div>
+            <div class="tam-p">CRTCs (×3)</div>
+          </div>
+          <div class="tam-cell">
+            <div class="tam-y">Y=3</div>
+            <div class="tam-n">4</div>
+            <div class="tam-p">Not assigned</div>
+          </div>
+          <div class="tam-cell">
+            <div class="tam-y">Y=4</div>
+            <div class="tam-n hi">5</div>
+            <div class="tam-p">Standard (90 units)</div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-2);margin-top:10px;line-height:1.5;">
+          162 MSG carries an approved +1 variance for Foreign Military Sales workload, authorizing 6 positions.
+        </p>
+      </div>
+    </div>
+
+    <!-- Over TAM + Under TAM -->
+    <div class="g22">
+      <div class="card">
+        <div class="card-title">Largest Over-TAM Wings (UMD above requirement)</div>
+        <div id="overTamChart" class="bars" style="margin-top:12px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Under-TAM Wings (UMD below requirement)</div>
+        <div id="underTamChart" class="bars" style="margin-top:12px;"></div>
+      </div>
+    </div>
+
+  </div><!-- /tab-tam -->
+
+  <!-- ========== TAB 3: WING DETAIL ========== -->
+  <div id="tab-wings" class="tab-pane">
+    <div class="card" style="margin-top:0;">
+      <div class="card-hdr">
+        <span class="card-title">Wing Breakdown — All 91 Wings with TAM Comparison</span>
+      </div>
+      <div class="tbl-ctrl">
+        <input type="text" class="srch" id="wingSearch" placeholder="Search wing or state…">
+        <span class="tbl-info" id="wingCount">91 wings</span>
+      </div>
+      <div class="tbl-wrap">
+        <table class="dtbl" id="wingTbl">
+          <thead>
+            <tr>
+              <th data-k="wing">Wing</th>
+              <th data-k="state">State</th>
+              <th data-k="positions">UMD</th>
+              <th data-k="tam">TAM</th>
+              <th data-k="gap">Gap</th>
+              <th data-k="enlisted">ENL</th>
+              <th data-k="officer">OFF</th>
+              <th data-k="civilian">CIV</th>
+              <th data-k="funded">Funded</th>
+              <th data-k="unfunded">Unfunded</th>
+              <th data-k="pct">% Funded</th>
+            </tr>
+          </thead>
+          <tbody id="wingBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div><!-- /tab-wings -->
+
+</div><!-- /page -->
+
+<div class="tip" id="tip"></div>
+
+<script>
+/* ===== DATA ===== */
+const D = {
+  fyLabels:["FY24Q1","FY24Q2","FY24Q3","FY24Q4","FY25Q1","FY25Q2","FY25Q3","FY25Q4","FY26Q1","FY26Q2","FY26Q3","FY26Q4","FY27Q1","FY27Q2","FY27Q3","FY27Q4","FY28Q1","FY28Q2","FY28Q3","FY28Q4","FY29Q1","FY29Q2","FY29Q3","FY29Q4","FY30Q1","FY30Q2","FY30Q3","FY30Q4","FY31Q1","FY31Q2","FY31Q3","FY31Q4"],
+  fyTotal:  [384,439,439,439,482,482,482,482,484,486,482,486,482,482,482,482,482,482,482,482,482,482,482,482,482,482,482,482,482,482,482,482],
+  fyENL:    [218,218,218,218,237,237,237,237,238,240,237,240,237,237,237,237,237,237,237,237,237,237,237,237,237,237,237,237,237,237,237,237],
+  fyOFF:    [84,84,84,84,88,88,88,88,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89],
+  fyCIV:    [82,137,137,137,157,157,157,157,157,157,156,157,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156,156],
+  fyFunded: [312,365,365,365,402,402,402,402,404,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406,406],
+  fyUnfund: [69,71,71,71,77,77,77,77,77,77,76,77,76,76,76,76,76,76,76,76,76,76,76,76,76,76,76,76,76,76,76,76],
+
+  grades:[
+    {lbl:"CIV",val:157,cat:"civ"},{lbl:"MSGT",val:102,cat:"enl"},{lbl:"SMSGT",val:94,cat:"enl"},
+    {lbl:"MAJOR",val:89,cat:"off"},{lbl:"TSGT",val:31,cat:"enl"},{lbl:"SSGT",val:14,cat:"enl"},
+    {lbl:"CMSGT",val:3,cat:"enl"}
+  ],
+  afsc:[
+    {code:"6C071",title:"Contracting 7-Level",val:246},
+    {code:"6C091",title:"Contracting 9-Level",val:109},
+    {code:"064P3",title:"Contracting Officer", val:104},
+    {code:"6C051",title:"Contracting 5-Level",val:26},
+    {code:"6C000",title:"Contracting (Misc)",  val:5}
+  ],
+  states:[
+    ["Michigan",30],["California",24],["Ohio",24],["New York",23],["Pennsylvania",21],
+    ["Georgia",17],["Tennessee",13],["Texas",13],["Arizona",13],["Wisconsin",12],
+    ["Mississippi",12],["Arkansas",12],["New Jersey",11],["Illinois",11],["Missouri",11],
+    ["Oklahoma",11],["Iowa",10],["Minnesota",10],["Oregon",10],["Kansas",10]
+  ],
+  gapDist:[
+    {gap:-2,count:3},{gap:-1,count:28},{gap:0,count:33},
+    {gap:1,count:13},{gap:2,count:7},{gap:3,count:3},{gap:4,count:3},{gap:21,count:1}
+  ],
+  overTam:[
+    {wing:"127 WG",state:"Michigan",umd:26,tam:5,gap:21},
+    {wing:"165 WG",state:"Georgia",umd:9,tam:5,gap:4},
+    {wing:"162 WG",state:"Arizona",umd:9,tam:5,gap:4},
+    {wing:"193 WG",state:"Pennsylvania",umd:9,tam:5,gap:4},
+    {wing:"171 WG",state:"Pennsylvania",umd:8,tam:5,gap:3},
+    {wing:"116 WG",state:"Georgia",umd:8,tam:5,gap:3},
+    {wing:"115 WG",state:"Wisconsin",umd:8,tam:5,gap:3},
+    {wing:"121 WG",state:"Ohio",umd:7,tam:5,gap:2},
+    {wing:"123 WG",state:"Kentucky",umd:7,tam:5,gap:2},
+    {wing:"157 WG",state:"New Hampshire",umd:7,tam:5,gap:2},
+    {wing:"154 WG",state:"Hawaii",umd:7,tam:5,gap:2},
+    {wing:"156 WG",state:"Puerto Rico",umd:7,tam:5,gap:2},
+    {wing:"172 WG",state:"Mississippi",umd:7,tam:5,gap:2},
+    {wing:"175 WG",state:"Maryland",umd:7,tam:5,gap:2},
+    {wing:"178 WG",state:"Ohio",umd:7,tam:5,gap:2}
+  ],
+  underTam:[
+    {wing:"104 WG",state:"Massachusetts",umd:3,tam:5,gap:-2},
+    {wing:"126 WG",state:"Illinois",umd:3,tam:5,gap:-2},
+    {wing:"183 WG",state:"Illinois",umd:3,tam:5,gap:-2},
+    {wing:"161 WG",state:"Arizona",umd:4,tam:5,gap:-1},
+    {wing:"122 WG",state:"Indiana",umd:4,tam:5,gap:-1},
+    {wing:"117 WG",state:"Alabama",umd:4,tam:5,gap:-1},
+    {wing:"119 WG",state:"North Dakota",umd:4,tam:5,gap:-1},
+    {wing:"124 WG",state:"Idaho",umd:4,tam:5,gap:-1},
+    {wing:"110 WG",state:"Michigan",umd:4,tam:5,gap:-1},
+    {wing:"107 WG",state:"New York",umd:4,tam:5,gap:-1},
+    {wing:"120 WG",state:"Montana",umd:4,tam:5,gap:-1},
+    {wing:"140 WG",state:"Colorado",umd:4,tam:5,gap:-1},
+    {wing:"141 WG",state:"Washington",umd:4,tam:5,gap:-1},
+    {wing:"147 WG",state:"Texas",umd:4,tam:5,gap:-1},
+    {wing:"167 WG",state:"West Virginia",umd:4,tam:5,gap:-1}
+  ],
+  wings:[
+    {wing:"101 WG",state:"Maine",positions:6,enlisted:4,officer:1,civilian:1,funded:5,unfunded:1,tam:5},
+    {wing:"102 WG",state:"Massachusetts",positions:5,enlisted:2,officer:1,civilian:2,funded:5,unfunded:0,tam:5},
+    {wing:"103 WG",state:"Connecticut",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"104 WG",state:"Massachusetts",positions:3,enlisted:2,officer:1,civilian:0,funded:3,unfunded:0,tam:5},
+    {wing:"105 WG",state:"New York",positions:6,enlisted:2,officer:1,civilian:3,funded:5,unfunded:1,tam:5},
+    {wing:"106 WG",state:"New York",positions:4,enlisted:3,officer:1,civilian:0,funded:4,unfunded:0,tam:5},
+    {wing:"107 WG",state:"New York",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"108 WG",state:"New Jersey",positions:6,enlisted:3,officer:1,civilian:2,funded:4,unfunded:2,tam:5},
+    {wing:"109 WG",state:"New York",positions:5,enlisted:3,officer:1,civilian:1,funded:4,unfunded:1,tam:5},
+    {wing:"110 WG",state:"Michigan",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"111 WG",state:"Pennsylvania",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"113 WG",state:"District of Columbia",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"114 WG",state:"South Dakota",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"115 WG",state:"Wisconsin",positions:8,enlisted:5,officer:1,civilian:2,funded:7,unfunded:1,tam:5},
+    {wing:"116 WG",state:"Georgia",positions:8,enlisted:4,officer:1,civilian:3,funded:6,unfunded:2,tam:5},
+    {wing:"117 WG",state:"Alabama",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"118 WG",state:"Tennessee",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"119 WG",state:"North Dakota",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"120 WG",state:"Montana",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"121 WG",state:"Ohio",positions:7,enlisted:4,officer:1,civilian:2,funded:6,unfunded:1,tam:5},
+    {wing:"122 WG",state:"Indiana",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"123 WG",state:"Kentucky",positions:7,enlisted:4,officer:1,civilian:2,funded:6,unfunded:1,tam:5},
+    {wing:"124 WG",state:"Idaho",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"125 WG",state:"Florida",positions:6,enlisted:3,officer:1,civilian:2,funded:5,unfunded:1,tam:5},
+    {wing:"126 WG",state:"Illinois",positions:3,enlisted:2,officer:1,civilian:0,funded:3,unfunded:0,tam:5},
+    {wing:"127 WG",state:"Michigan",positions:26,enlisted:7,officer:1,civilian:18,funded:24,unfunded:2,tam:5},
+    {wing:"128 WG",state:"Wisconsin",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"129 WG",state:"California",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"130 WG",state:"West Virginia",positions:5,enlisted:2,officer:1,civilian:2,funded:3,unfunded:2,tam:5},
+    {wing:"131 WG",state:"Missouri",positions:6,enlisted:2,officer:1,civilian:3,funded:4,unfunded:2,tam:5},
+    {wing:"132 WG",state:"Iowa",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"133 WG",state:"Minnesota",positions:5,enlisted:2,officer:1,civilian:2,funded:5,unfunded:0,tam:5},
+    {wing:"134 WG",state:"Tennessee",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"136 WG",state:"Texas",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"137 WG",state:"Oklahoma",positions:6,enlisted:4,officer:1,civilian:1,funded:5,unfunded:1,tam:5},
+    {wing:"138 WG",state:"Oklahoma",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"139 WG",state:"Missouri",positions:5,enlisted:3,officer:1,civilian:1,funded:5,unfunded:0,tam:5},
+    {wing:"140 WG",state:"Colorado",positions:4,enlisted:3,officer:1,civilian:0,funded:4,unfunded:0,tam:5},
+    {wing:"141 WG",state:"Washington",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"142 WG",state:"Oregon",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"143 WG",state:"Rhode Island",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"144 WG",state:"California",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"145 WG",state:"North Carolina",positions:5,enlisted:3,officer:1,civilian:1,funded:4,unfunded:1,tam:5},
+    {wing:"146 WG",state:"California",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"147 WG",state:"Texas",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"148 WG",state:"Minnesota",positions:5,enlisted:2,officer:1,civilian:2,funded:3,unfunded:2,tam:5},
+    {wing:"149 WG",state:"Texas",positions:5,enlisted:3,officer:1,civilian:1,funded:4,unfunded:1,tam:5},
+    {wing:"150 WG",state:"New Mexico",positions:6,enlisted:2,officer:1,civilian:3,funded:4,unfunded:2,tam:5},
+    {wing:"151 WG",state:"Utah",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"152 WG",state:"Nevada",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"153 WG",state:"Wyoming",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"154 WG",state:"Hawaii",positions:7,enlisted:4,officer:1,civilian:2,funded:6,unfunded:1,tam:5},
+    {wing:"155 WG",state:"Nebraska",positions:5,enlisted:2,officer:1,civilian:2,funded:5,unfunded:0,tam:5},
+    {wing:"156 WG",state:"Puerto Rico",positions:7,enlisted:4,officer:1,civilian:2,funded:6,unfunded:1,tam:5},
+    {wing:"157 WG",state:"New Hampshire",positions:7,enlisted:3,officer:1,civilian:3,funded:7,unfunded:0,tam:5},
+    {wing:"158 WG",state:"Vermont",positions:5,enlisted:4,officer:0,civilian:1,funded:4,unfunded:1,tam:5},
+    {wing:"159 WG",state:"Louisiana",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"161 WG",state:"Arizona",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"162 WG",state:"Arizona",positions:9,enlisted:7,officer:1,civilian:1,funded:9,unfunded:0,tam:5},
+    {wing:"163 WG",state:"California",positions:5,enlisted:2,officer:1,civilian:2,funded:5,unfunded:0,tam:5},
+    {wing:"164 WG",state:"Tennessee",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"165 WG",state:"Georgia",positions:9,enlisted:5,officer:1,civilian:3,funded:3,unfunded:3,tam:5},
+    {wing:"166 WG",state:"Delaware",positions:7,enlisted:2,officer:1,civilian:4,funded:6,unfunded:1,tam:5},
+    {wing:"167 WG",state:"West Virginia",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"168 WG",state:"Alaska",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"169 WG",state:"South Carolina",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"171 WG",state:"Pennsylvania",positions:8,enlisted:4,officer:1,civilian:3,funded:6,unfunded:2,tam:5},
+    {wing:"172 WG",state:"Mississippi",positions:7,enlisted:5,officer:1,civilian:1,funded:6,unfunded:1,tam:5},
+    {wing:"173 WG",state:"Oregon",positions:5,enlisted:2,officer:1,civilian:2,funded:5,unfunded:0,tam:5},
+    {wing:"174 WG",state:"New York",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"175 WG",state:"Maryland",positions:7,enlisted:5,officer:1,civilian:1,funded:6,unfunded:1,tam:5},
+    {wing:"176 WG",state:"Alaska",positions:4,enlisted:3,officer:1,civilian:0,funded:4,unfunded:0,tam:5},
+    {wing:"177 WG",state:"New Jersey",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"178 WG",state:"Ohio",positions:7,enlisted:5,officer:1,civilian:1,funded:6,unfunded:1,tam:5},
+    {wing:"179 WG",state:"Ohio",positions:6,enlisted:3,officer:1,civilian:2,funded:5,unfunded:1,tam:5},
+    {wing:"180 WG",state:"Ohio",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"181 WG",state:"Indiana",positions:5,enlisted:2,officer:1,civilian:2,funded:3,unfunded:2,tam:5},
+    {wing:"182 WG",state:"Illinois",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"183 WG",state:"Illinois",positions:3,enlisted:2,officer:1,civilian:0,funded:3,unfunded:0,tam:5},
+    {wing:"184 WG",state:"Kansas",positions:6,enlisted:2,officer:1,civilian:3,funded:5,unfunded:1,tam:5},
+    {wing:"185 WG",state:"Iowa",positions:6,enlisted:2,officer:1,civilian:3,funded:4,unfunded:2,tam:5},
+    {wing:"186 WG",state:"Mississippi",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"187 WG",state:"Alabama",positions:5,enlisted:2,officer:1,civilian:2,funded:5,unfunded:0,tam:5},
+    {wing:"188 WG",state:"Arkansas",positions:5,enlisted:2,officer:1,civilian:2,funded:4,unfunded:1,tam:5},
+    {wing:"189 WG",state:"Arkansas",positions:7,enlisted:5,officer:1,civilian:1,funded:6,unfunded:1,tam:5},
+    {wing:"190 WG",state:"Kansas",positions:4,enlisted:2,officer:1,civilian:1,funded:4,unfunded:0,tam:5},
+    {wing:"192 WG",state:"Virginia",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"193 WG",state:"Pennsylvania",positions:9,enlisted:6,officer:1,civilian:2,funded:8,unfunded:1,tam:5},
+    {wing:"194 WG",state:"Washington",positions:4,enlisted:3,officer:1,civilian:0,funded:4,unfunded:0,tam:5},
+    {wing:"195 WG",state:"California",positions:4,enlisted:2,officer:1,civilian:1,funded:3,unfunded:1,tam:5},
+    {wing:"254 ABS GP",state:"Guam",positions:2,enlisted:2,officer:0,civilian:0,funded:2,unfunded:0,tam:2}
+  ]
+};
+
+/* ===== UTILITIES ===== */
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+const tip = document.getElementById('tip');
+function showTip(e, html) {
+  tip.innerHTML = html; tip.classList.add('on');
+  tip.style.left = (e.clientX + 14) + 'px';
+  tip.style.top  = Math.max(8, e.clientY - 40) + 'px';
+}
+function moveTip(e) {
+  tip.style.left = (e.clientX + 14) + 'px';
+  tip.style.top  = Math.max(8, e.clientY - 40) + 'px';
+}
+function hideTip() { tip.classList.remove('on'); }
+
+/* ===== CANVAS SETUP ===== */
+function setupCanvas(canvas, w, h) {
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width  = w * dpr;
+  canvas.height = h * dpr;
+  canvas.style.width  = w + 'px';
+  canvas.style.height = h + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  return ctx;
+}
+
+/* ===== FY TREND CHART ===== */
+let trendView = 'total';
+let trendHover = -1;
+
+function getTrendSeries() {
+  if (trendView === 'cat') return [
+    { data: D.fyENL,   color: css('--c1'), label: 'Enlisted' },
+    { data: D.fyOFF,   color: css('--c4'), label: 'Officer' },
+    { data: D.fyCIV,   color: css('--c5'), label: 'Civilian' },
+  ];
+  if (trendView === 'fund') return [
+    { data: D.fyFunded,  color: css('--c1'), label: 'Funded Perm' },
+    { data: D.fyUnfund,  color: css('--sc'), label: 'Unfunded Perm' },
+  ];
+  return [{ data: D.fyTotal, color: css('--text-1'), label: 'Total Authorized' }];
+}
+
+function drawTrend() {
+  const canvas = document.getElementById('trendChart');
+  const wrap   = canvas.parentElement;
+  const W = wrap.getBoundingClientRect().width - 40; // card padding
+  const H = 240;
+  if (W < 100) return;
+  const ctx = setupCanvas(canvas, W, H);
+  const series = getTrendSeries();
+  const N = D.fyLabels.length;
+  const PAD = { t: 20, r: 62, b: 38, l: 46 };
+  const cW = W - PAD.l - PAD.r;
+  const cH = H - PAD.t - PAD.b;
+  const YMAX = 550;
+  const xAt = i => PAD.l + (i / (N-1)) * cW;
+  const yAt = v => PAD.t + cH * (1 - v / YMAX);
+
+  // Background
+  ctx.fillStyle = css('--ch-surf');
+  ctx.fillRect(0, 0, W, H);
+
+  // FY year bands (very subtle alternating backgrounds)
+  for (let fy = 0; fy < 8; fy++) {
+    if (fy % 2 === 1) {
+      const x0 = xAt(fy * 4);
+      const x1 = xAt(Math.min(fy*4+4, N-1));
+      ctx.fillStyle = css('--ch-ink') + '06';
+      ctx.fillRect(x0, PAD.t, x1 - x0, cH);
+    }
+  }
+
+  // Gridlines + Y labels
+  ctx.font = '10px ' + css('--font');
+  ctx.textAlign = 'right';
+  for (const v of [100, 200, 300, 400, 500]) {
+    const y = yAt(v);
+    ctx.strokeStyle = css('--ch-grid');
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(W - PAD.r, y); ctx.stroke();
+    ctx.fillStyle = css('--ch-ink2');
+    ctx.fillText(v, PAD.l - 6, y + 3.5);
+  }
+
+  // TAM required reference line
+  const tamY = yAt(462);
+  ctx.setLineDash([5, 4]);
+  ctx.strokeStyle = css('--sw') + 'aa';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(PAD.l, tamY); ctx.lineTo(W - PAD.r, tamY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = css('--sw');
+  ctx.font = '9px ' + css('--font');
+  ctx.textAlign = 'left';
+  ctx.fillText('TAM 462', W - PAD.r + 3, tamY + 3.5);
+
+  // UMD stable line annotation
+  const stableY = yAt(482);
+  ctx.strokeStyle = css('--ch-grid');
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(PAD.l, stableY); ctx.lineTo(W - PAD.r, stableY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = css('--ch-ink2');
+  ctx.fillText('UMD 490 auth', W - PAD.r + 3, stableY + 3.5);
+
+  // X axis FY labels
+  ctx.textAlign = 'center';
+  for (let i = 0; i < N; i++) {
+    if (i % 4 === 0) {
+      ctx.fillStyle = css('--ch-ink2');
+      ctx.font = '10px ' + css('--font');
+      ctx.fillText(D.fyLabels[i].slice(0, 4), xAt(i), H - 8);
+      // tick
+      ctx.fillStyle = css('--ch-axis');
+      ctx.fillRect(xAt(i) - 0.5, PAD.t + cH, 1, 5);
+    }
+  }
+
+  // Axis lines
+  ctx.strokeStyle = css('--ch-axis');
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(PAD.l, PAD.t); ctx.lineTo(PAD.l, PAD.t + cH);
+  ctx.lineTo(W - PAD.r, PAD.t + cH);
+  ctx.stroke();
+
+  // Series
+  for (const s of series) {
+    // Area fill
+    ctx.beginPath();
+    ctx.moveTo(xAt(0), yAt(s.data[0]));
+    for (let i = 1; i < N; i++) ctx.lineTo(xAt(i), yAt(s.data[i]));
+    ctx.lineTo(xAt(N-1), PAD.t + cH);
+    ctx.lineTo(xAt(0), PAD.t + cH);
+    ctx.closePath();
+    ctx.fillStyle = s.color + '22';
+    ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    ctx.moveTo(xAt(0), yAt(s.data[0]));
+    for (let i = 1; i < N; i++) ctx.lineTo(xAt(i), yAt(s.data[i]));
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // Hover crosshair + dots
+  if (trendHover >= 0) {
+    const hx = xAt(trendHover);
+    ctx.strokeStyle = css('--border-hi');
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(hx, PAD.t); ctx.lineTo(hx, PAD.t + cH); ctx.stroke();
+    ctx.setLineDash([]);
+    for (const s of series) {
+      const hy = yAt(s.data[trendHover]);
+      ctx.fillStyle = s.color;
+      ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = css('--ch-surf');
+      ctx.beginPath(); ctx.arc(hx, hy, 2.5, 0, Math.PI*2); ctx.fill();
+    }
+  }
+
+  // Annotations
+  if (trendView === 'total' || trendView === 'cat') {
+    // CIV addition annotation at FY24Q2
+    const ax = xAt(1), ay = yAt(439);
+    ctx.fillStyle = css('--c5') + 'cc';
+    ctx.font = '9px ' + css('--font');
+    ctx.textAlign = 'left';
+    ctx.fillText('↑ CIV billets added', ax + 4, ay - 7);
+
+    // FY25 force buildup annotation
+    const bx = xAt(4), by = yAt(482);
+    ctx.fillStyle = css('--ch-ink2');
+    ctx.font = '9px ' + css('--font');
+    ctx.textAlign = 'center';
+    ctx.fillText('Build complete', bx, by - 8);
+  }
+
+  // Store for hover
+  canvas._xAt = xAt; canvas._yAt = yAt;
+  canvas._PAD = PAD; canvas._cH = cH; canvas._series = series; canvas._N = N;
+
+  // Update legend
+  const leg = document.getElementById('trendLeg');
+  leg.innerHTML = series.map(s => `
+    <span class="leg-i"><span class="leg-sw" style="background:${s.color}"></span>
+    <span class="leg-nm" style="font-size:11px;">${s.label}</span>
+    <span class="leg-v">${s.data[s.data.length-1]}</span></span>`).join('');
+  // Add TAM reference
+  leg.innerHTML += `<span class="leg-i"><span class="leg-sw" style="background:${css('--sw')};height:1px;border-top:1px dashed ${css('--sw')};"></span><span class="leg-nm" style="font-size:11px;color:var(--text-2);">TAM required</span><span class="leg-v">462</span></span>`;
+}
+
+function initTrendEvents() {
+  const canvas = document.getElementById('trendChart');
+  canvas.addEventListener('mousemove', (e) => {
+    if (!canvas._xAt) return;
+    const rect = canvas.getBoundingClientRect();
+    const mx = (e.clientX - rect.left);
+    let min = Infinity, idx = 0;
+    for (let i = 0; i < canvas._N; i++) {
+      const d = Math.abs(canvas._xAt(i) - mx);
+      if (d < min) { min = d; idx = i; }
+    }
+    if (min > 30) { trendHover = -1; drawTrend(); hideTip(); return; }
+    trendHover = idx;
+    drawTrend();
+    const lbl = D.fyLabels[idx];
+    const rows = canvas._series.map(s =>
+      `<div class="tip-row"><span class="tip-dot" style="background:${s.color}"></span>${s.label}: <strong>${s.data[idx]}</strong></div>`
+    ).join('');
+    showTip(e, `<div class="tip-hd">${lbl}</div>${rows}`);
+    moveTip(e);
+  });
+  canvas.addEventListener('mouseleave', () => {
+    trendHover = -1; drawTrend(); hideTip();
+  });
+  canvas.addEventListener('mousemove', moveTip);
+}
+
+/* ===== DONUT CHART ===== */
+function drawDonut() {
+  const canvas = document.getElementById('donutChart');
+  const W = 180, H = 180;
+  const ctx = setupCanvas(canvas, W, H);
+  const cx = W/2, cy = H/2;
+  const R = 72, ri = 44;
+
+  const segs = [
+    { label:'Enlisted', val:244, color:css('--c1') },
+    { label:'Officer',  val:89,  color:css('--c4') },
+    { label:'Civilian', val:157, color:css('--c5') },
+  ];
+  const total = segs.reduce((s,x) => s+x.val, 0);
+
+  ctx.fillStyle = css('--ch-surf');
+  ctx.fillRect(0, 0, W, H);
+
+  let angle = -Math.PI/2;
+  const surf = css('--surf');
+  for (const seg of segs) {
+    const sweep = (seg.val / total) * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R, angle, angle + sweep);
+    ctx.closePath();
+    ctx.fillStyle = seg.color;
+    ctx.fill();
+
+    // Gap (2px surface line)
+    ctx.strokeStyle = surf;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + R * Math.cos(angle), cy + R * Math.sin(angle));
+    ctx.stroke();
+
+    angle += sweep;
+  }
+
+  // Inner hole
+  ctx.beginPath();
+  ctx.arc(cx, cy, ri, 0, Math.PI*2);
+  ctx.fillStyle = css('--ch-surf');
+  ctx.fill();
+
+  // Center text
+  ctx.textAlign = 'center';
+  ctx.fillStyle = css('--text-1');
+  ctx.font = 'bold 20px ' + css('--mono');
+  ctx.fillText(total, cx, cy + 6);
+  ctx.fillStyle = css('--text-2');
+  ctx.font = '10px ' + css('--font');
+  ctx.fillText('Total', cx, cy + 19);
+
+  // Legend
+  const leg = document.getElementById('donutLeg');
+  leg.innerHTML = segs.map(s => {
+    const pct = (s.val/total*100).toFixed(1);
+    return `<div class="leg-i">
+      <span class="leg-sw" style="background:${s.color}"></span>
+      <span class="leg-nm">${s.label}</span>
+      <span class="leg-v">${s.val} <span style="color:var(--text-3)">(${pct}%)</span></span>
+    </div>`;
+  }).join('');
+}
+
+/* ===== DIV BAR CHART HELPER ===== */
+function renderBars(containerId, items, maxVal, colorFn, labelFn) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map(it => {
+    const pct = (it.val / maxVal * 100).toFixed(1);
+    const color = colorFn(it);
+    return `<div class="brow">
+      <div class="blbl">${it.lbl}</div>
+      <div class="btrack"><div class="bfill" style="width:0%;background:${color}" data-w="${pct}"></div></div>
+      <div class="bcnt">${it.val}</div>
+    </div>`;
+  }).join('');
+  requestAnimationFrame(() => {
+    el.querySelectorAll('.bfill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  });
+}
+
+function drawGrade() {
+  const max = Math.max(...D.grades.map(g => g.val));
+  const colorMap = { civ: css('--c5'), enl: css('--c1'), off: css('--c4') };
+  renderBars('gradeChart', D.grades.map(g => ({lbl:g.lbl, val:g.val})), max,
+    (it) => colorMap[D.grades.find(g => g.lbl===it.lbl).cat]);
+}
+
+function drawAFSC() {
+  const max = D.afsc[0].val;
+  const colors = [css('--c1'), css('--c4'), css('--c5'), css('--c6'), css('--ch-ink')];
+  const el = document.getElementById('afscChart');
+  el.innerHTML = D.afsc.map((a, i) => {
+    const pct = (a.val / max * 100).toFixed(1);
+    return `<div class="brow">
+      <div class="blbl" style="font-family:var(--mono)">${a.code}</div>
+      <div class="btrack"><div class="bfill" style="width:0%;background:${colors[i]}" data-w="${pct}"></div></div>
+      <div class="bcnt">${a.val}</div>
+    </div>`;
+  }).join('');
+  requestAnimationFrame(() => {
+    el.querySelectorAll('.bfill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  });
+}
+
+function drawStates() {
+  const el = document.getElementById('stateChart');
+  const max = D.states[0][1];
+  el.innerHTML = D.states.map(([s, v], i) => {
+    const pct = (v / max * 100).toFixed(1);
+    const col = i < 5 ? css('--c1') : i < 10 ? css('--c4') : i < 15 ? css('--c5') : css('--c6');
+    return `<div class="brow w3">
+      <div class="blbl" style="font-family:var(--font);font-size:11px;">${s}</div>
+      <div class="btrack"><div class="bfill" style="width:0%;background:${col}" data-w="${pct}"></div></div>
+      <div class="bcnt">${v}</div>
+    </div>`;
+  }).join('');
+  requestAnimationFrame(() => {
+    el.querySelectorAll('.bfill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  });
+}
+
+/* ===== GAP HISTOGRAM ===== */
+function drawGapChart() {
+  const canvas = document.getElementById('gapChart');
+  const wrap = canvas.parentElement;
+  const W = Math.max(100, wrap.getBoundingClientRect().width - 40);
+  const H = 200;
+  const ctx = setupCanvas(canvas, W, H);
+
+  const data = D.gapDist;
+  const maxCount = Math.max(...data.map(d => d.count));
+  const PAD = { t: 16, r: 20, b: 40, l: 40 };
+  const cW = W - PAD.l - PAD.r;
+  const cH = H - PAD.t - PAD.b;
+
+  ctx.fillStyle = css('--ch-surf');
+  ctx.fillRect(0, 0, W, H);
+
+  // Grid
+  for (const v of [10, 20, 30]) {
+    if (v > maxCount) continue;
+    const y = PAD.t + cH * (1 - v / (maxCount * 1.2));
+    ctx.strokeStyle = css('--ch-grid');
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(W-PAD.r, y); ctx.stroke();
+    ctx.fillStyle = css('--ch-ink2');
+    ctx.font = '9px ' + css('--font');
+    ctx.textAlign = 'right';
+    ctx.fillText(v, PAD.l - 5, y + 3);
+  }
+
+  const barW = cW / data.length;
+  const gapColor = (g) => {
+    if (g < 0) return css('--sc');
+    if (g === 0) return css('--sg');
+    if (g <= 4) return css('--sw');
+    return css('--c4'); // outlier 127 WG
+  };
+
+  data.forEach((d, i) => {
+    const bh = (d.count / (maxCount * 1.2)) * cH;
+    const bx = PAD.l + i * barW + barW * 0.12;
+    const bw = barW * 0.76;
+    const by = PAD.t + cH - bh;
+    const col = gapColor(d.gap);
+
+    ctx.fillStyle = col + 'cc';
+    ctx.fillRect(bx, by, bw, bh);
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(bx, by, bw, bh);
+
+    // Label: gap value
+    ctx.fillStyle = css('--ch-ink2');
+    ctx.font = '10px ' + css('--font');
+    ctx.textAlign = 'center';
+    const lbl = d.gap > 0 ? '+' + d.gap : String(d.gap);
+    ctx.fillText(lbl, bx + bw/2, H - PAD.b + 14);
+
+    // Count label on bar
+    if (bh > 14) {
+      ctx.fillStyle = col;
+      ctx.font = 'bold 11px ' + css('--mono');
+      ctx.fillText(d.count, bx + bw/2, by - 4);
+    }
+  });
+
+  // Axis
+  ctx.strokeStyle = css('--ch-axis');
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(PAD.l, PAD.t); ctx.lineTo(PAD.l, PAD.t + cH);
+  ctx.lineTo(W - PAD.r, PAD.t + cH);
+  ctx.stroke();
+
+  // Axis label
+  ctx.fillStyle = css('--ch-ink2');
+  ctx.font = '9px ' + css('--font');
+  ctx.textAlign = 'center';
+  ctx.fillText('UMD − TAM Gap (positions)', PAD.l + cW/2, H - 3);
+
+  // Hover events
+  canvas._gapData = data;
+  canvas._PAD = PAD; canvas._cW = cW; canvas._cH = cH; canvas._barW = barW; canvas._maxCount = maxCount;
+
+  canvas.onmousemove = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const idx = Math.floor((mx - PAD.l) / barW);
+    if (idx < 0 || idx >= data.length) { hideTip(); return; }
+    const d = data[idx];
+    const gapStr = d.gap > 0 ? '+'+d.gap : String(d.gap);
+    const status = d.gap < 0 ? '⚠ Under TAM' : d.gap === 0 ? '✓ At TAM' : '↑ Over TAM';
+    showTip(e, `<div class="tip-hd">Gap ${gapStr}</div>${d.count} wing${d.count>1?'s':''}<br><span style="color:var(--text-2)">${status}</span>`);
+  };
+  canvas.onmouseleave = hideTip;
+}
+
+/* ===== OVER/UNDER TAM BARS ===== */
+function drawOverTam() {
+  const el = document.getElementById('overTamChart');
+  const max = D.overTam[0].gap; // 21 (127 WG)
+  el.innerHTML = D.overTam.map(w => {
+    const pct = (w.gap / max * 100).toFixed(1);
+    const col = w.gap >= 10 ? css('--c4') : css('--sw');
+    return `<div class="brow">
+      <div class="blbl" style="color:var(--accent)">${w.wing}</div>
+      <div class="btrack" title="${w.state}">
+        <div class="bfill" style="width:0%;background:${col}" data-w="${pct}"></div>
+      </div>
+      <div class="bcnt">+${w.gap}</div>
+    </div>`;
+  }).join('');
+  requestAnimationFrame(() => {
+    el.querySelectorAll('.bfill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  });
+}
+
+function drawUnderTam() {
+  const el = document.getElementById('underTamChart');
+  el.innerHTML = D.underTam.map(w => {
+    const abs = Math.abs(w.gap);
+    const pct = (abs / 2 * 100).toFixed(1);
+    const col = abs >= 2 ? css('--sc') : css('--sc') + 'aa';
+    return `<div class="brow">
+      <div class="blbl" style="color:var(--accent)">${w.wing}</div>
+      <div class="btrack" title="${w.state}">
+        <div class="bfill" style="width:0%;background:${col}" data-w="${pct}"></div>
+      </div>
+      <div class="bcnt" style="color:var(--sc)">${w.gap}</div>
+    </div>`;
+  }).join('');
+  requestAnimationFrame(() => {
+    el.querySelectorAll('.bfill').forEach(f => { f.style.width = f.dataset.w + '%'; });
+  });
+}
+
+/* ===== WING TABLE ===== */
+let wingData = D.wings.map(w => ({ ...w, gap: w.positions - w.tam, pct: Math.round(w.funded/w.positions*100) }));
+let wingSortKey = 'positions';
+let wingSortDir = -1;
+let wingFilter = '';
+
+function renderWingTable() {
+  let rows = wingData.filter(w => {
+    if (!wingFilter) return true;
+    const q = wingFilter.toLowerCase();
+    return w.wing.toLowerCase().includes(q) || w.state.toLowerCase().includes(q);
+  });
+  rows = rows.slice().sort((a, b) => {
+    const av = typeof a[wingSortKey] === 'string' ? a[wingSortKey] : +a[wingSortKey];
+    const bv = typeof b[wingSortKey] === 'string' ? b[wingSortKey] : +b[wingSortKey];
+    if (av < bv) return wingSortDir; if (av > bv) return -wingSortDir; return 0;
+  });
+
+  document.getElementById('wingCount').textContent = `${rows.length} wing${rows.length!==1?'s':''}`;
+
+  const body = document.getElementById('wingBody');
+  body.innerHTML = rows.map(w => {
+    const gapCls = w.gap > 0 ? 'gp-p' : w.gap < 0 ? 'gp-n' : 'gp-0';
+    const gapStr = w.gap > 0 ? '+'+w.gap : String(w.gap);
+    const pfill  = w.pct >= 90 ? 'ph' : w.pct >= 75 ? 'pm' : 'pl';
+    const pcolor = w.pct >= 90 ? 'var(--sg)' : w.pct >= 75 ? 'var(--sw)' : 'var(--sc)';
+    return `<tr>
+      <td class="td-wg">${w.wing}</td>
+      <td class="td-st">${w.state}</td>
+      <td>${w.positions}</td>
+      <td>${w.tam}</td>
+      <td class="gp ${gapCls}">${gapStr}</td>
+      <td>${w.enlisted}</td>
+      <td>${w.officer}</td>
+      <td>${w.civilian}</td>
+      <td>${w.funded}</td>
+      <td>${w.unfunded}</td>
+      <td>
+        <div class="pbar">
+          <span style="font-size:11px;color:${pcolor};font-family:var(--mono)">${w.pct}%</span>
+          <div class="ptrack"><div class="pfill ${pfill}" style="width:${w.pct}%"></div></div>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  // Update sort indicators
+  document.querySelectorAll('.dtbl th').forEach(th => {
+    th.classList.remove('sa', 'sd');
+    if (th.dataset.k === wingSortKey) th.classList.add(wingSortDir < 0 ? 'sd' : 'sa');
+  });
+}
+
+function initWingTable() {
+  document.getElementById('wingSearch').addEventListener('input', (e) => {
+    wingFilter = e.target.value;
+    renderWingTable();
+  });
+  document.querySelectorAll('#wingTbl th').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.dataset.k;
+      if (wingSortKey === k) wingSortDir *= -1;
+      else { wingSortKey = k; wingSortDir = -1; }
+      renderWingTable();
+    });
+  });
+  renderWingTable();
+}
+
+/* ===== TABS ===== */
+const tabInited = {};
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+  if (!tabInited[tab]) {
+    tabInited[tab] = true;
+    if (tab === 'tam') {
+      setTimeout(() => { drawGapChart(); drawOverTam(); drawUnderTam(); }, 20);
+    }
+    if (tab === 'wings') {
+      // Table already initialized
+    }
+  }
+}
+
+/* ===== THEME ===== */
+function initTheme() {
+  const btn = document.getElementById('themeBtn');
+  const root = document.documentElement;
+  let dark = !window.matchMedia('(prefers-color-scheme: light)').matches;
+  root.dataset.theme = dark ? 'dark' : 'light';
+  btn.textContent = dark ? '☀ Light' : '☽ Dark';
+  btn.addEventListener('click', () => {
+    dark = !dark;
+    root.dataset.theme = dark ? 'dark' : 'light';
+    btn.textContent = dark ? '☀ Light' : '☽ Dark';
+    // Redraw all active charts
+    requestAnimationFrame(() => {
+      drawTrend(); drawDonut();
+      if (tabInited['tam']) drawGapChart();
+    });
+  });
+}
+
+/* ===== RESIZE ===== */
+let resizeTO;
+const ro = new ResizeObserver(() => {
+  clearTimeout(resizeTO);
+  resizeTO = setTimeout(() => {
+    drawTrend();
+    if (tabInited['tam']) drawGapChart();
+  }, 80);
+});
+
+/* ===== INIT ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+
+  // Tab nav
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  // Draw overview charts
+  tabInited['overview'] = true;
+  drawTrend();
+  initTrendEvents();
+  drawDonut();
+  drawGrade();
+  drawAFSC();
+  drawStates();
+  initWingTable();
+
+  // Trend toggle
+  document.querySelectorAll('#trendTog .tog').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#trendTog .tog').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      trendView = btn.dataset.v;
+      trendHover = -1;
+      drawTrend();
+    });
+  });
+
+  // Observe for resize
+  const page = document.querySelector('.page');
+  if (page) ro.observe(page);
+});
+</script>
