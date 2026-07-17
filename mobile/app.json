@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "F-250 Inspector",
+    "slug": "f250-inspector",
+    "version": "1.0.0",
+    "scheme": "f250inspector",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#dc2626"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.mrkevin76.f250inspector"
+    },
+    "android": {
+      "package": "com.mrkevin76.f250inspector",
+      "adaptiveIcon": {
+        "backgroundColor": "#dc2626",
+        "foregroundImage": "./assets/android-icon-foreground.png"
+      }
+    },
+    "plugins": []
+  }
+}
